@@ -1,0 +1,37 @@
+{% extends 'baseTemplate.html' %} {% load crispy_forms_tags %}
+
+{% block request %}
+    <br>
+    <br>
+    <div class="container">
+        <div class="d-flex flex-sm-row p-2 bg-light justify-content-center align-items-center">
+
+            <div class="col-lg-5 ">
+                <div class="content">
+                    <h2 class="text-center " style="color: green">
+                        Request For Your Donation
+                    </h2>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="container">
+                    <center>
+                        <form method="post">
+                            {% csrf_token %}
+                            <table class="w-100 table table-light p-3 table-bordered ">
+                                {% for field in form %}
+                                    <tr class="table-row ">
+                                        <th class="table-head" scope="col">{{ field.label }} :</th>
+                                        <td class="">{{ field }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </table>
+                            <button class="btn btn-outline-success p-2" type="submit"> Post Your Request</button>
+                        </form>
+                    </center>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
